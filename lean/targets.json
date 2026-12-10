@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193916-1C84-devendra-mallick-sumesh-2023-open-problem-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $d_1,d_2$, is every complex-linear 2-entanglement-breaking map $\\Phi:M_{d_1}(\\mathbb C)\\to M_{d_2}(\\mathbb C)$ decomposable?",
+          "title": "Decomposability of 2-entanglement-breaking maps (Devendra–Mallick–Sumesh, Open Problem 1)",
+          "value": "The question tests whether separability at ancillary dimension two forces a decomposition into a completely positive and a completely copositive part."
+        },
+        "zh": {
+          "statement": "对任意正整数 $d_1,d_2$，每个复线性 2-纠缠破坏映射 $\\Phi:M_{d_1}(\\mathbb C)\\to M_{d_2}(\\mathbb C)$ 都可分解吗？",
+          "title": "2-纠缠破坏映射的可分解性（Devendra–Mallick–Sumesh 开放问题 1）",
+          "value": "本题考察在辅助系统维数为二时，放大输出的可分性是否足以保证映射能分解为完全正部分与完全余正部分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Repana Devendra",
+          "Nirupama Mallick",
+          "K. Sumesh"
+        ],
+        "locator": "arXiv:2105.14991v2, §7 “Discussion”, Open Problem 1, printed and PDF p. 26.",
+        "path": "README.md",
+        "prior_credit": "Devendra, Mallick, and Sumesh posed Open Problem 1 and cite decomposability for 2-positive maps when the product of the dimensions is at most six. The fixed TrureTuring declaration refutes the full universal statement with a 2-entanglement-breaking and indecomposable map having both dimensions equal to 4,194,304.",
+        "revision": "3c00a00a66cad9bc3b92a0c57e17ee79045f0241",
+        "sha256": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6"
+      },
+      "state": "preparing",
+      "target_digest": "0add5f46f7b6cde5c02f6045f58c183232ef40fb8895224f4edc0cdf9927df66"
+    }
+  }
 }
