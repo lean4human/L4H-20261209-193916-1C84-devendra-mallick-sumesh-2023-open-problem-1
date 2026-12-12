@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension guards exclude zero and admit dimension one on either side. In particular, level two is still meaningful when a matrix dimension is one.",
+      "clause": "universal-decomposability",
+      "conclusion": "The conclusion is decomposability of the same map. The Lean declaration states the affirmative implication over every allowed dimension pair.",
+      "definitions": "The matrix-map abbreviation fixes the field to the complex numbers and uses all square matrices for both domain and codomain.",
+      "dependencies": "The universal declaration uses the local matrix-map, two-entanglement-breaking and decomposability definitions, which expand to Mathlib matrix operations.",
+      "hypotheses": "The map must meet the two-entanglement-breaking predicate, which combines positivity at level two with separability on all positive semidefinite amplified inputs.",
+      "nonvacuity": "For each admitted dimension pair the zero complex-linear map meets the hypothesis since its amplified output is zero, which is positive semidefinite and separable.",
+      "quantifiers": "The input and output dimensions vary independently over all positive integers. For each pair the claim quantifies over every complex-linear map between the indicated algebras.",
+      "scope_and_credit": "Devendra, Mallick and Sumesh ask this question on page twenty-six of their author text. The fixed Trureturing declaration subsequently refutes the affirmative claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dimension-one matrix factor retains its single coordinate and the same block formula. The outer proposition uses strictly positive matrix dimensions.",
+      "clause": "matrix-map-and-amplification",
+      "conclusion": "The ancillary coordinates retain their positions. The other coordinates change from input size to output size, as required for identity tensored with the map on the left-amplified space.",
+      "definitions": "Within each ancillary block the input coefficients are taken in the matrix-unit basis. The expression applies the map to those units and sums the coefficients against the image entries.",
+      "dependencies": "Mathlib supplies complex-linear maps, square matrices, matrix units and finite sums. Expanding a block in matrix units gives the formula in the target.",
+      "hypotheses": "Complex linearity on the full matrix algebra suffices for the matrix-unit expansion. The amplification is defined for every input matrix of the required size.",
+      "nonvacuity": "The zero block matrix and each individual matrix-unit input are represented in the domain. Each maps by the same entry formula.",
+      "quantifiers": "The matrix type is determined by the two natural dimensions and the amplification is defined entry by entry for every pair of output row and column indices.",
+      "scope_and_credit": "Section two of the author text fixes the complex matrix conventions and the identity on the first tensor factor. The matrix-unit expansion implements those conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input is included in both tests. Positivity and separability of the zero output hold through the zero matrix and the empty sum.",
+      "clause": "two-entanglement-breaking",
+      "conclusion": "The predicate asserts both positivity and separability of the images of the indicated inputs, precisely as required by Definition Three dot One at level two.",
+      "definitions": "Positive amplification means positive semidefinite input implies positive semidefinite output. The second conjunct imposes membership in the separable cone of the amplified codomain.",
+      "dependencies": "Both conjuncts use the same product-index amplification, and the output separability test uses the local finite positive semidefinite Kronecker sum predicate.",
+      "hypotheses": "The inputs in both tests are positive semidefinite. The map being tested is complex-linear and the tests take place at ancillary dimension two.",
+      "nonvacuity": "The class of tested inputs contains the identity. The class of qualifying maps contains the zero map for each positive source and target dimension.",
+      "quantifiers": "Both conjuncts are defined at ancillary dimension two. Each preservation or separability requirement ranges over every positive semidefinite matrix on the amplified source.",
+      "scope_and_credit": "Definition Three dot One in the author text cites the earlier notion of Christandl, Müller-Hermes and Wolf. The open decomposability question itself is posed by Devendra, Mallick and Sumesh.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero represents the zero matrix. The same matrix has a length-one representation with a zero factor under a convention requiring a positive length.",
+      "clause": "separable-cone",
+      "conclusion": "The matrix equals the whole finite sum of the factorwise Kronecker products. This is exactly the membership test used for the amplified output.",
+      "definitions": "The two factors are square complex matrices of the indicated factor dimensions. Their Kronecker products use the same order as the amplified matrix.",
+      "dependencies": "Mathlib supplies positive semidefiniteness, finite sums and Kronecker products of differently sized factors. These realize the tensor expression entrywise.",
+      "hypotheses": "Every summand requires positive semidefiniteness of each factor. On the paper side the positive semidefinite ambient condition follows from a sum of such products.",
+      "nonvacuity": "A Kronecker product of two identity matrices lies in the separable cone by a one-term representation for all admitted factor dimensions.",
+      "quantifiers": "A finite length and two indexed matrix families are existentially quantified. At each index both matrices must be positive semidefinite.",
+      "scope_and_credit": "Definition Two dot One gives the finite positive product sum convention. The target uses that convention at the ancillary and output dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ancillary dimension one is included and recovers ordinary positivity. Zero is outside the range of the paper definition, and positive amplifications on zero inputs are included.",
+      "clause": "complete-positivity",
+      "conclusion": "Both tested maps preserve positive semidefiniteness at every positive ancillary dimension, giving complete positivity of the first factor and complete copositivity of the second factor.",
+      "definitions": "Complete positivity of a map is positivity of all its positive-level left amplifications. The second tested map is the output transpose composed with the other addend.",
+      "dependencies": "The tests call the same left amplification and positive semidefinite predicate as the level-two tests. The output transpose is Mathlib ordinary matrix transpose.",
+      "hypotheses": "Each amplification test assumes a positive semidefinite input. The original map is assumed two-entanglement breaking and the complete positivity tests apply to the two decomposition factors indicated in the conclusion.",
+      "nonvacuity": "The quantified amplification tests at dimension one already include nonzero positive semidefinite matrices such as the identity of the source algebra.",
+      "quantifiers": "Each of the two complete positivity requirements ranges independently over every positive ancillary integer and every positive semidefinite input at that size.",
+      "scope_and_credit": "The definitions following Definition Two dot One distinguish complete positivity from complete copositivity. The two requirements here implement that distinction in the decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Output dimension one gives the identity transpose. Both summands then satisfy the ordinary complete positivity test, consistent with the definition.",
+      "clause": "decomposability",
+      "conclusion": "Equality of the original map with the sum is equality of complex-linear maps. This gives the decomposition into completely positive and completely copositive parts.",
+      "definitions": "The first summand is completely positive. The second summand is completely copositive through composition with ordinary transpose on the output, which the author text allows.",
+      "dependencies": "The clause uses pointwise addition of linear maps, ordinary matrix transpose as a complex-linear equivalence, composition and the positive amplification predicate.",
+      "hypotheses": "The surrounding proposition assumes two-entanglement breaking. The decomposition predicate imposes the two complete positivity tests on its witnesses.",
+      "nonvacuity": "Two zero maps witness decomposability for the zero map. The fixed indecomposable example witnesses that the conclusion can fail under the level-two premise.",
+      "quantifiers": "The target asks for two complex-linear maps with the same source and target dimensions. Both maps are chosen before the universal ancillary level tests.",
+      "scope_and_credit": "The closing paragraph of section three defines decomposability. Theorem Seven dot One is conditional on the original question and the later Trureturing refutation settles the universal question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5ce032ad73d36551a2292f26054e7835b06338940871020f468dc2ac2982268",
+  "repository": "lean4human/L4H-20261209-193916-1C84-devendra-mallick-sumesh-2023-open-problem-1",
+  "reviewer_operation": "site-review-QtIE9WD60kgg_7hxz2P-kxygmgtd0L3nDYMjtnyImhA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The cited question asks a single universal implication over independently positive input and output matrix dimensions. The source statement and the five definitional clauses anchor every dependency of that implication. Section two fixes the full complex matrix algebras, separability and the complete positivity and copositivity tests. Definition Three dot One supplies both requirements at level two. The closing definition of section three supplies the decomposition of the same map. The level-two assumption and the conclusion therefore cover the entire question on page twenty-six of the author text.",
+  "source_digest": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6",
+  "target_id": "proposition"
+}
