@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $d_1,d_2$, is every complex-linear 2-entanglement-breaking map $\\Phi:M_{d_1}(\\mathbb C)\\to M_{d_2}(\\mathbb C)$ decomposable?",
+      "id": "universal-decomposability",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ), 0 < a → 0 < b →\n    ∀ Φ : DMSMatrixMap a b, dmsIsTwoEntanglementBreaking Φ → dmsIsDecomposable Φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_d(\\mathbb C)$ for the algebra of all $d\\times d$ complex matrices. A map $\\Phi$ is 2-entanglement breaking if its left amplification $\\operatorname{id}_2\\otimes\\Phi$ is positive and sends every positive semidefinite $X\\in M_2(\\mathbb C)\\otimes M_{d_1}(\\mathbb C)$ to a separable matrix in $M_2(\\mathbb C)\\otimes M_{d_2}(\\mathbb C)$.",
+      "id": "matrix-map-and-amplification",
+      "lean_fragment": "abbrev DMSMatrixMap (a b : ℕ) :=\n  Matrix (Fin a) (Fin a) ℂ →ₗ[ℂ] Matrix (Fin b) (Fin b) ℂ\n\n/-- Left amplification by the identity on the first factor, in product-index order. -/\nnoncomputable def dmsAmplify {a b : ℕ} (k : ℕ) (Φ : DMSMatrixMap a b)\n    (X : Matrix (Fin k × Fin a) (Fin k × Fin a) ℂ) :\n    Matrix (Fin k × Fin b) (Fin k × Fin b) ℂ :=\n  fun p q => ∑ i : Fin a, ∑ j : Fin a,\n    Φ (Matrix.single i j 1) p.2 q.2 * X (p.1, i) (q.1, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map $\\Phi$ is 2-entanglement breaking if its left amplification $\\operatorname{id}_2\\otimes\\Phi$ is positive and sends every positive semidefinite $X\\in M_2(\\mathbb C)\\otimes M_{d_1}(\\mathbb C)$ to a separable matrix in $M_2(\\mathbb C)\\otimes M_{d_2}(\\mathbb C)$.",
+      "id": "two-entanglement-breaking",
+      "lean_fragment": "def dmsIsPositiveAmplification {a b : ℕ} (k : ℕ) (Φ : DMSMatrixMap a b) : Prop :=\n  ∀ ⦃X : Matrix (Fin k × Fin a) (Fin k × Fin a) ℂ⦄,\n    X.PosSemidef → (dmsAmplify k Φ X).PosSemidef\n\n/-- Definition 3.1 with k = 2. -/\ndef dmsIsTwoEntanglementBreaking {a b : ℕ} (Φ : DMSMatrixMap a b) : Prop :=\n  dmsIsPositiveAmplification 2 Φ ∧\n    ∀ X : Matrix (Fin 2 × Fin a) (Fin 2 × Fin a) ℂ,\n      X.PosSemidef → dmsSeparable (dmsAmplify 2 Φ X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A separable matrix is a finite sum $\\sum_i A_i\\otimes B_i$ with both factors positive semidefinite.",
+      "id": "separable-cone",
+      "lean_fragment": "def dmsSeparable {m n : ℕ} (W : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ∃ (r : ℕ) (A : Fin r → Matrix (Fin m) (Fin m) ℂ) (B : Fin r → Matrix (Fin n) (Fin n) ℂ),\n    (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧\n      W = ∑ i : Fin r, A i ⊗ₖ B i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map $\\Phi$ is completely positive if $\\operatorname{id}_k\\otimes\\Phi$ preserves positive semidefiniteness for every integer $k\\ge 1$.",
+      "id": "complete-positivity",
+      "lean_fragment": "    (∀ k : ℕ, 0 < k → dmsIsPositiveAmplification k P) ∧\n    (∀ k : ℕ, 0 < k →\n      dmsIsPositiveAmplification k\n        ((Matrix.transposeLinearEquiv (Fin b) (Fin b) ℂ ℂ).toLinearMap.comp Q)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decomposability means $\\Phi=P+Q$ for complex-linear maps $P,Q:M_{d_1}(\\mathbb C)\\to M_{d_2}(\\mathbb C)$ such that $P$ and $T_{d_2}\\circ Q$ are completely positive, where $T_{d_2}$ is ordinary transpose in the standard basis of $\\mathbb C^{d_2}$.",
+      "id": "decomposability",
+      "lean_fragment": "def dmsIsDecomposable {a b : ℕ} (Φ : DMSMatrixMap a b) : Prop :=\n  ∃ P Q : DMSMatrixMap a b,\n    (∀ k : ℕ, 0 < k → dmsIsPositiveAmplification k P) ∧\n    (∀ k : ℕ, 0 < k →\n      dmsIsPositiveAmplification k\n        ((Matrix.transposeLinearEquiv (Fin b) (Fin b) ℂ ℂ).toLinearMap.comp Q)) ∧\n    Φ = P + Q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c00a00a66cad9bc3b92a0c57e17ee79045f0241",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition covers every pair of positive matrix dimensions. A fixed Trureturing result refutes it by giving a two-entanglement-breaking map whose input and output dimensions are both four million one hundred ninety-four thousand three hundred four and which admits no such decomposition.",
+      "credit": "Repana Devendra, Nirupama Mallick and K. Sumesh posed Open Problem One in the discussion section of their paper on mapping cones of entanglement-breaking maps. Trureturing supplied the later Lean refutation.",
+      "motivation": "The question asks whether positivity and separability at ancillary dimension two force a complex-linear matrix map to split into a completely positive part and a completely copositive part.",
+      "statement": "For every pair of positive integers $d_1,d_2$, is every complex-linear 2-entanglement-breaking map $\\Phi:M_{d_1}(\\mathbb C)\\to M_{d_2}(\\mathbb C)$ decomposable?",
+      "title": "Decomposability of 2-entanglement-breaking maps (Devendra–Mallick–Sumesh, Open Problem 1)"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖所有正的输入维数和输出维数。Trureturing 的固定声明给出一个输入和输出维数均为四百一十九万四千三百零四的二纠缠破坏映射，该映射不存在所要求的分解，因此否证全称命题。",
+      "credit": "Repana Devendra、Nirupama Mallick 和 K. Sumesh 在研究纠缠破坏映射的映射锥的论文讨论节提出开放问题一。Trureturing 随后给出了 Lean 否证。",
+      "motivation": "本题考察辅助维数为二时，左放大的正性与每个半正定输入对应输出的可分性，是否足以保证复线性矩阵映射可分解成完全正与完全余正两部分。",
+      "statement": "对任意正整数 $d_1,d_2$，每个复线性 2-纠缠破坏映射 $\\Phi:M_{d_1}(\\mathbb C)\\to M_{d_2}(\\mathbb C)$ 都可分解吗？",
+      "title": "2-纠缠破坏映射的可分解性（Devendra–Mallick–Sumesh 开放问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193916-1C84-devendra-mallick-sumesh-2023-open-problem-1",
+  "review_scope": {
+    "boundary_cases": "Each outer dimension may equal one. The definition of complete positivity starts at level one. Zero is a separable output via the empty sum or via a one-term product with a zero factor.",
+    "correspondence": {
+      "conclusion": "Each such map has a decomposition as a sum of a completely positive and a completely copositive complex-linear map with the same domain and codomain.",
+      "correspondence": "The matrix-unit formula acts blockwise with the identity on the ancillary factor. The definitions recover the paper predicates with the same finite sums, positivity tests and output transpose.",
+      "definitions": "Section two gives the matrix algebras, separability and complete positivity conventions. Definition Three dot One gives entanglement breaking at a fixed level and the closing paragraph of section three gives decomposability.",
+      "hypotheses": "The source and target are full complex matrix algebras of independently positive dimensions. A complex-linear map must be positive at ancillary dimension two and send every positive semidefinite input there to a separable output.",
+      "reviewer": "site-review-QtIE9WD60kgg_7hxz2P-kxygmgtd0L3nDYMjtnyImhA",
+      "scope": "The affirmative statement ranges over all positive dimensions and all qualifying maps. The original authors pose it as an open question, and the later Trureturing result supplies a counterexample.",
+      "source_statement": "Open Problem One in the discussion section, on page twenty-six of the second arXiv version of the author text, asks whether every two-entanglement-breaking complex matrix map is decomposable."
+    },
+    "dependencies": "The target imports Mathlib for matrices, positive semidefiniteness and finite sums. The settled direction is covered by a separately pinned Trureturing declaration with matching predicates.",
+    "domains": "The outer dimensions are positive naturals. Matrix entries and linear maps are over the complex field. The level-two ancillary factor is the first tensor factor.",
+    "nonvacuity": "The zero map satisfies the antecedent for every admitted dimension pair. The fixed counterexample provides a qualifying map that violates the conclusion.",
+    "preparer": "site-publication-3c00a00a66cad9bc3b92a0c57e17ee79045f0241",
+    "reviewer": "site-review-QtIE9WD60kgg_7hxz2P-kxygmgtd0L3nDYMjtnyImhA",
+    "source_sha256": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6",
+    "target_digest": "0add5f46f7b6cde5c02f6045f58c183232ef40fb8895224f4edc0cdf9927df66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Repana Devendra",
+      "Nirupama Mallick",
+      "K. Sumesh"
+    ],
+    "locator": "arXiv:2105.14991v2, §7 “Discussion”, Open Problem 1, printed and PDF p. 26.",
+    "path": "README.md",
+    "prior_credit": "Devendra, Mallick, and Sumesh posed Open Problem 1 and cite decomposability for 2-positive maps when the product of the dimensions is at most six. The fixed TrureTuring declaration refutes the full universal statement with a 2-entanglement-breaking and indecomposable map having both dimensions equal to 4,194,304.",
+    "revision": "3c00a00a66cad9bc3b92a0c57e17ee79045f0241",
+    "sha256": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6"
+  },
+  "source_digest": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6",
+  "sources": {
+    "README.md": {
+      "sha256": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev DMSMatrixMap (a b : ℕ) :=\n  Matrix (Fin a) (Fin a) ℂ →ₗ[ℂ] Matrix (Fin b) (Fin b) ℂ\n\n/-- Left amplification by the identity on the first factor, in product-index order. -/\nnoncomputable def dmsAmplify {a b : ℕ} (k : ℕ) (Φ : DMSMatrixMap a b)\n    (X : Matrix (Fin k × Fin a) (Fin k × Fin a) ℂ) :\n    Matrix (Fin k × Fin b) (Fin k × Fin b) ℂ :=\n  fun p q => ∑ i : Fin a, ∑ j : Fin a,\n    Φ (Matrix.single i j 1) p.2 q.2 * X (p.1, i) (q.1, j)\n\n/-- The cone of finite sums of Kronecker products of positive semidefinite matrices. -/\ndef dmsSeparable {m n : ℕ} (W : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ∃ (r : ℕ) (A : Fin r → Matrix (Fin m) (Fin m) ℂ) (B : Fin r → Matrix (Fin n) (Fin n) ℂ),\n    (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧\n      W = ∑ i : Fin r, A i ⊗ₖ B i\n\ndef dmsIsPositiveAmplification {a b : ℕ} (k : ℕ) (Φ : DMSMatrixMap a b) : Prop :=\n  ∀ ⦃X : Matrix (Fin k × Fin a) (Fin k × Fin a) ℂ⦄,\n    X.PosSemidef → (dmsAmplify k Φ X).PosSemidef\n\n/-- Definition 3.1 with k = 2. -/\ndef dmsIsTwoEntanglementBreaking {a b : ℕ} (Φ : DMSMatrixMap a b) : Prop :=\n  dmsIsPositiveAmplification 2 Φ ∧\n    ∀ X : Matrix (Fin 2 × Fin a) (Fin 2 × Fin a) ℂ,\n      X.PosSemidef → dmsSeparable (dmsAmplify 2 Φ X)\n\n/-- A sum of a completely positive map and a completely copositive map. -/\ndef dmsIsDecomposable {a b : ℕ} (Φ : DMSMatrixMap a b) : Prop :=\n  ∃ P Q : DMSMatrixMap a b,\n    (∀ k : ℕ, 0 < k → dmsIsPositiveAmplification k P) ∧\n    (∀ k : ℕ, 0 < k →\n      dmsIsPositiveAmplification k\n        ((Matrix.transposeLinearEquiv (Fin b) (Fin b) ℂ ℂ).toLinearMap.comp Q)) ∧\n    Φ = P + Q\n\n/-- The affirmative statement of Devendra–Mallick–Sumesh, Open Problem 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ), 0 < a → 0 < b →\n    ∀ Φ : DMSMatrixMap a b, dmsIsTwoEntanglementBreaking Φ → dmsIsDecomposable Φ\n",
+    "state": "preparing",
+    "target_digest": "0add5f46f7b6cde5c02f6045f58c183232ef40fb8895224f4edc0cdf9927df66"
+  },
+  "target_id": "proposition"
+}

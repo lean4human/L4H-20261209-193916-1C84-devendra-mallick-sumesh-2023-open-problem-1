@@ -24,6 +24,30 @@
           "value": "本题考察在辅助系统维数为二时，放大输出的可分性是否足以保证映射能分解为完全正部分与完全余正部分。"
         }
       },
+      "review": {
+        "boundary_cases": "Each outer dimension may equal one. The definition of complete positivity starts at level one. Zero is a separable output via the empty sum or via a one-term product with a zero factor.",
+        "correspondence": {
+          "conclusion": "Each such map has a decomposition as a sum of a completely positive and a completely copositive complex-linear map with the same domain and codomain.",
+          "correspondence": "The matrix-unit formula acts blockwise with the identity on the ancillary factor. The definitions recover the paper predicates with the same finite sums, positivity tests and output transpose.",
+          "definitions": "Section two gives the matrix algebras, separability and complete positivity conventions. Definition Three dot One gives entanglement breaking at a fixed level and the closing paragraph of section three gives decomposability.",
+          "hypotheses": "The source and target are full complex matrix algebras of independently positive dimensions. A complex-linear map must be positive at ancillary dimension two and send every positive semidefinite input there to a separable output.",
+          "reviewer": "site-review-QtIE9WD60kgg_7hxz2P-kxygmgtd0L3nDYMjtnyImhA",
+          "scope": "The affirmative statement ranges over all positive dimensions and all qualifying maps. The original authors pose it as an open question, and the later Trureturing result supplies a counterexample.",
+          "source_statement": "Open Problem One in the discussion section, on page twenty-six of the second arXiv version of the author text, asks whether every two-entanglement-breaking complex matrix map is decomposable."
+        },
+        "dependencies": "The target imports Mathlib for matrices, positive semidefiniteness and finite sums. The settled direction is covered by a separately pinned Trureturing declaration with matching predicates.",
+        "domains": "The outer dimensions are positive naturals. Matrix entries and linear maps are over the complex field. The level-two ancillary factor is the first tensor factor.",
+        "evidence": {
+          "audit_sha256": "3e607981fb846f117f21c7f52ed542910217a529482a278d8f0cf013dff5aae2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5ce032ad73d36551a2292f26054e7835b06338940871020f468dc2ac2982268"
+        },
+        "nonvacuity": "The zero map satisfies the antecedent for every admitted dimension pair. The fixed counterexample provides a qualifying map that violates the conclusion.",
+        "preparer": "site-publication-3c00a00a66cad9bc3b92a0c57e17ee79045f0241",
+        "reviewer": "site-review-QtIE9WD60kgg_7hxz2P-kxygmgtd0L3nDYMjtnyImhA",
+        "source_sha256": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6",
+        "target_digest": "0add5f46f7b6cde5c02f6045f58c183232ef40fb8895224f4edc0cdf9927df66"
+      },
       "source": {
         "authors": [
           "Repana Devendra",
@@ -36,7 +60,7 @@
         "revision": "3c00a00a66cad9bc3b92a0c57e17ee79045f0241",
         "sha256": "2ac6a0fd6b86956181d0a50cdb39c0df0345e43c67deb4aba960007121ee7dc6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0add5f46f7b6cde5c02f6045f58c183232ef40fb8895224f4edc0cdf9927df66"
     }
   }
